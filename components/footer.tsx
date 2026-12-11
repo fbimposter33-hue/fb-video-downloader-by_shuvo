@@ -44,13 +44,13 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#FBF8F1] bg-[#FF2E7E] shadow-[3px_3px_0_0_#FFB020]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#FBF8F1] bg-[#FF2E7E]">
                 <span className="font-display text-base font-extrabold text-white">FB</span>
               </div>
               <h3 className="font-display text-xl font-extrabold text-white">SHUVO Facebook Downloader</h3>
             </div>
             <p className="text-sm text-[#FBF8F1]/70 text-pretty">
-              Download your favorite Facebook videos and reels in high quality — fast, free and secure, with no registration required.
+              Download your favorite Facebook videos and reels in high quality. Fast, free and secure, with no registration required.
             </p>
             <div className="flex items-center space-x-1 text-sm text-[#FBF8F1]/70">
               <span>Made with</span>
@@ -95,7 +95,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     key={index}
                     variant="ghost"
                     size="sm"
-                    className="h-10 w-10 rounded-2xl border-2 border-[#FBF8F1]/25 p-0 text-[#FBF8F1] transition-all duration-300 hover:scale-110 hover:border-[#FF2E7E] hover:bg-[#FF2E7E] hover:text-white"
+                    className="h-10 w-10 rounded-xl border-2 border-[#FBF8F1]/25 p-0 text-[#FBF8F1] transition-all duration-300 hover:scale-110 hover:border-[#FF2E7E] hover:bg-[#FF2E7E] hover:text-white"
                     onClick={() => window.open(social.href, "_blank")}
                   >
                     <social.icon className="w-4 h-4" />

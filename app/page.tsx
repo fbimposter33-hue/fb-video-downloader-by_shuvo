@@ -17,7 +17,7 @@ import { PrivacyPolicyPage } from "@/components/pages/privacy-policy-page"
 import { TermsPage } from "@/components/pages/terms-page"
 import { DisclaimerPage } from "@/components/pages/disclaimer-page"
 import { DownloadsPage } from "@/components/pages/downloads-page"
-import { Download, ArrowUp, Zap, Shield, Link2, MousePointerClick, BadgeCheck, Sparkles } from "lucide-react"
+import { Download, ArrowUp, Zap, Shield } from "lucide-react"
 import { MarqueeBand, MoreDownloaders, DeveloperSection } from "@/components/more-downloaders"
 import { Button } from "@/components/ui/button"
 import { downloadFacebookVideo, type FacebookVideoData, type FacebookMedia } from "@/lib/facebook-api"
@@ -161,7 +161,7 @@ export default function HomePage() {
               <div className="text-center space-y-8">
                 <div className="space-y-5 pt-4 md:pt-8">
                   <span className="chip-sticker -rotate-1 bg-white text-foreground animate-fade-in-up">
-                    <Sparkles className="w-4 h-4 text-[#FF2E7E]" /> Free Facebook &amp; Reels Downloader
+                    Free Facebook &amp; Reels Downloader
                   </span>
                   <h1 className="font-display font-extrabold text-5xl md:text-7xl leading-[1.04] text-foreground text-balance animate-fade-in-up">
                     Download Facebook <span className="text-gradient-pink">Videos</span> in HD
@@ -170,7 +170,7 @@ export default function HomePage() {
                     className="font-body text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-pretty animate-fade-in-up"
                     style={{ animationDelay: "0.2s" }}
                   >
-                    Paste any Facebook video or reel link and save it in high quality — fast, free, and no login needed.
+                    Paste any Facebook video or reel link and save it in high quality. Fast, free, and no login needed.
                   </p>
                   <div className="flex flex-wrap justify-center gap-2.5 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
                     <span className="chip-sticker bg-[#FFE3EF]">HD Quality</span>
@@ -181,7 +181,7 @@ export default function HomePage() {
                 </div>
 
                 <div
-                  className="max-w-3xl mx-auto rounded-[28px] border-2 border-[#F3E7D3] bg-white p-6 md:p-9 shadow-hard-lg shadow-pink-glow animate-scale-in"
+                  className="max-w-3xl mx-auto rounded-[14px] border-2 border-[#F3E7D3] bg-white p-6 md:p-9 animate-scale-in"
                   style={{ animationDelay: "0.4s" }}
                 >
                   <div className="space-y-6">
@@ -198,7 +198,7 @@ export default function HomePage() {
                       <Button
                         onClick={handleDownloadRequest}
                         disabled={!url.trim() || !isValidFacebookUrl(url) || isDownloading}
-                        className="w-full h-14 md:h-16 rounded-2xl border-2 border-[#2E1B33] bg-[#FF2E7E] text-base md:text-lg font-display font-extrabold text-white shadow-hard flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 hover:shadow-hard-lg disabled:opacity-60"
+                        className="w-full h-14 md:h-16 rounded-xl border-2 border-[#2E1B33] bg-[#FF2E7E] text-base md:text-lg font-display font-extrabold text-white shadow-hard flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 hover:shadow-hard-lg disabled:opacity-60"
                         size="lg"
                       >
                         {isDownloading ? (
@@ -223,36 +223,36 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-16">
-                  {[
-                    {
-                      icon: Download,
-                      title: "High Quality",
-                      desc: "Download Facebook videos in original quality with multiple format options",
-                    },
-                    {
-                      icon: Zap,
-                      title: "Fast & Reliable",
-                      desc: "Quick processing with Facebook API for maximum uptime",
-                    },
-                    {
-                      icon: Shield,
-                      title: "Safe & Secure",
-                      desc: "No registration required. Your privacy is our priority",
-                    },
-                  ].map((feature, index) => (
-                    <div
-                      key={index}
-                      className="rounded-[28px] border-2 border-[#F3E7D3] bg-white p-6 text-center space-y-3 shadow-hard-sm transition-all hover:-translate-y-1.5 hover:-rotate-1 hover:shadow-hard animate-fade-in-up"
-                      style={{ animationDelay: `${0.6 + index * 0.1}s` }}
-                    >
-                      <div className="w-14 h-14 rounded-2xl border-2 border-[#2E1B33] bg-[#FF2E7E] shadow-hard-sm mx-auto flex items-center justify-center">
-                        <feature.icon className="w-6 h-6 text-primary-foreground" />
+                <div className="max-w-5xl mx-auto mt-16 rounded-[14px] border-2 border-[#F3E7D3] bg-white text-left animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
+                  <div className="grid grid-cols-1 md:grid-cols-3 md:divide-x-2 divide-y-2 md:divide-y-0 divide-[#F3E7D3]">
+                    {[
+                      {
+                        icon: Download,
+                        title: "High Quality",
+                        desc: "Videos save in the best quality Facebook offers for that post, with HD and SD options when both exist.",
+                      },
+                      {
+                        icon: Zap,
+                        title: "Fast & Reliable",
+                        desc: "Paste a link and the download options appear in seconds. No queue, no waiting room.",
+                      },
+                      {
+                        icon: Shield,
+                        title: "Safe & Secure",
+                        desc: "No registration and no Facebook login. The link you paste is used only to fetch your video.",
+                      },
+                    ].map((feature, index) => (
+                      <div key={index} className="flex gap-4 p-6">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border-2 border-[#2E1B33] bg-[#FF2E7E]">
+                          <feature.icon className="w-5 h-5 text-primary-foreground" />
+                        </div>
+                        <div>
+                          <h3 className="font-display font-semibold text-lg text-foreground">{feature.title}</h3>
+                          <p className="mt-1 text-muted-foreground text-sm text-pretty">{feature.desc}</p>
+                        </div>
                       </div>
-                      <h3 className="font-display font-semibold text-lg text-foreground">{feature.title}</h3>
-                      <p className="text-muted-foreground text-sm text-pretty">{feature.desc}</p>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -261,29 +261,30 @@ export default function HomePage() {
                   <span className="chip-sticker rotate-1 bg-[#FFB020] text-[#2E1B33]">How It Works</span>
                   <h2 className="font-display text-3xl font-extrabold text-foreground md:text-5xl">Download in <span className="text-gradient-pink">3 Easy Steps</span></h2>
                 </div>
-                <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+                <ol className="mx-auto mt-10 max-w-2xl space-y-0 text-left">
                   {[
-                    { icon: Link2, step: "Step 1", title: "Copy the Link", desc: "Open Facebook, tap Share on any video or reel and copy its link." },
-                    { icon: MousePointerClick, step: "Step 2", title: "Paste & Download", desc: "Paste the link in the box above and press the big Download button." },
-                    { icon: BadgeCheck, step: "Step 3", title: "Pick Your Quality", desc: "Choose HD or SD quality and the file saves straight to your device." },
+                    { title: "Copy the link", desc: "Open Facebook, tap Share on any video or reel, then tap Copy link." },
+                    { title: "Paste it above", desc: "Drop the link into the box at the top of this page and press the Download button." },
+                    { title: "Pick your quality", desc: "Choose HD or SD. The MP4 file saves straight to your phone or computer." },
                   ].map((s, i) => (
-                    <div key={i} className="relative rounded-[28px] border-2 border-[#F3E7D3] bg-white p-6 pt-8 text-center shadow-hard-sm transition-all hover:-translate-y-1.5 hover:shadow-hard">
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 -rotate-2 rounded-full border-2 border-[#2E1B33] bg-[#FF2E7E] px-3 py-0.5 text-xs font-bold whitespace-nowrap text-white shadow-hard-sm">{s.step}</span>
-                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-[#2E1B33] bg-[#FFB020] shadow-hard-sm"><s.icon className="h-7 w-7 text-[#2E1B33]" /></div>
-                      <h3 className="mt-4 font-display text-lg font-bold text-foreground">{s.title}</h3>
-                      <p className="mt-1.5 text-sm text-muted-foreground">{s.desc}</p>
-                    </div>
+                    <li key={i} className="flex gap-5 border-b-2 border-[#F3E7D3] py-5 last:border-b-0">
+                      <span className="font-display text-4xl font-extrabold leading-none text-[#FF2E7E]">{i + 1}</span>
+                      <div>
+                        <h3 className="font-display text-lg font-bold text-foreground">{s.title}</h3>
+                        <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
+                      </div>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </section>
 
               <section className="mx-auto mt-16 max-w-5xl">
-                <div className="grid grid-cols-2 gap-4 rounded-[28px] border-2 border-[#2E1B33] bg-[#2E1B33] px-6 py-8 shadow-hard-pink md:grid-cols-4">
+                <div className="grid grid-cols-2 gap-4 rounded-[14px] border-2 border-[#2E1B33] bg-[#2E1B33] px-6 py-8 md:grid-cols-4">
                   {[
                     { value: "HD", label: "Max Quality" },
                     { value: "100%", label: "Free Forever" },
                     { value: "0", label: "Login Needed" },
-                    { value: "24/7", label: "Always Online" },
+                    { value: "MP4", label: "Video Format" },
                   ].map((stat, i) => (
                     <div key={i} className="text-center">
                       <div className="font-display text-3xl font-extrabold text-[#FFB020] md:text-4xl">{stat.value}</div>

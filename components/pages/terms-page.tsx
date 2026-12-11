@@ -8,7 +8,7 @@ interface TermsPageProps {
 
 export function TermsPage({ onBack }: TermsPageProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         <div className="mb-8">
           <Button variant="ghost" onClick={onBack} className="mb-4 hover-lift">
@@ -17,7 +17,7 @@ export function TermsPage({ onBack }: TermsPageProps) {
           </Button>
 
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-gradient-to-br from-primary to-accent mx-auto mb-4 flex items-center justify-center animate-pulse-glow">
+            <div className="w-16 h-16 rounded-[14px] border-2 border-[#2E1B33] bg-[#FF2E7E] mx-auto mb-4 flex items-center justify-center">
               <FileText className="w-8 h-8 text-primary-foreground" />
             </div>
             <h1 className="font-display font-bold text-4xl text-primary mb-2">Terms of Service</h1>

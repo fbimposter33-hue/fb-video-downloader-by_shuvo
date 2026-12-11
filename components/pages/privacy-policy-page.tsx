@@ -8,7 +8,7 @@ interface PrivacyPolicyPageProps {
 
 export function PrivacyPolicyPage({ onBack }: PrivacyPolicyPageProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         <div className="mb-8">
           <Button variant="ghost" onClick={onBack} className="mb-4 hover-lift">
@@ -17,7 +17,7 @@ export function PrivacyPolicyPage({ onBack }: PrivacyPolicyPageProps) {
           </Button>
 
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-gradient-to-br from-primary to-accent mx-auto mb-4 flex items-center justify-center animate-pulse-glow">
+            <div className="w-16 h-16 rounded-[14px] border-2 border-[#2E1B33] bg-[#FF2E7E] mx-auto mb-4 flex items-center justify-center">
               <Shield className="w-8 h-8 text-primary-foreground" />
             </div>
             <h1 className="font-display font-bold text-4xl text-primary mb-2">Privacy Policy</h1>
@@ -33,9 +33,9 @@ export function PrivacyPolicyPage({ onBack }: PrivacyPolicyPageProps) {
               <h2 className="font-display font-bold text-2xl text-foreground">Information We Collect</h2>
             </div>
             <div className="space-y-4 text-muted-foreground">
-              <p>We collect minimal information to provide our TikTok video downloading service:</p>
+              <p>We collect minimal information to provide our Facebook video downloading service:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>TikTok video URLs you submit for downloading</li>
+                <li>Facebook video URLs you submit for downloading</li>
                 <li>Basic usage analytics (anonymous)</li>
                 <li>Technical information like IP address and browser type</li>
                 <li>No personal information or account data is stored</li>
@@ -102,7 +102,7 @@ export function PrivacyPolicyPage({ onBack }: PrivacyPolicyPageProps) {
                 policies:
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>RapidAPI for TikTok video processing</li>
+                <li>Third-party APIs for Facebook video processing</li>
                 <li>We do not share your data with unnecessary third parties</li>
                 <li>All API communications are encrypted</li>
               </ul>

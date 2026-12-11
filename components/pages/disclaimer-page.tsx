@@ -8,7 +8,7 @@ interface DisclaimerPageProps {
 
 export function DisclaimerPage({ onBack }: DisclaimerPageProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         <div className="mb-8">
           <Button variant="ghost" onClick={onBack} className="mb-4 hover-lift">
@@ -17,7 +17,7 @@ export function DisclaimerPage({ onBack }: DisclaimerPageProps) {
           </Button>
 
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-gradient-to-br from-primary to-accent mx-auto mb-4 flex items-center justify-center animate-pulse-glow">
+            <div className="w-16 h-16 rounded-[14px] border-2 border-[#2E1B33] bg-[#FF2E7E] mx-auto mb-4 flex items-center justify-center">
               <AlertTriangle className="w-8 h-8 text-primary-foreground" />
             </div>
             <h1 className="font-display font-bold text-4xl text-primary mb-2">Disclaimer</h1>
@@ -37,8 +37,8 @@ export function DisclaimerPage({ onBack }: DisclaimerPageProps) {
                 This service is provided for educational and personal use only.
               </p>
               <p>
-                We are not affiliated with, endorsed by, or connected to TikTok, ByteDance, or any of their
-                subsidiaries. This is an independent tool created to help users download TikTok videos for legitimate
+                We are not affiliated with, endorsed by, or connected to Facebook, Meta, or any of their
+                subsidiaries. This is an independent tool created to help users download Facebook videos for legitimate
                 purposes.
               </p>
             </div>
@@ -53,7 +53,7 @@ export function DisclaimerPage({ onBack }: DisclaimerPageProps) {
               <p>While we strive to provide reliable service:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>We cannot guarantee 100% uptime or availability</li>
-                <li>Download success depends on TikTok's API and policies</li>
+                <li>Download success depends on Facebook's API and policies</li>
                 <li>Service may be interrupted for maintenance or updates</li>
                 <li>We are not responsible for any data loss or service interruption</li>
               </ul>
@@ -68,8 +68,8 @@ export function DisclaimerPage({ onBack }: DisclaimerPageProps) {
             <div className="space-y-4 text-muted-foreground">
               <p>Regarding downloaded content:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>All content belongs to original creators and TikTok</li>
-                <li>We do not host, store, or distribute any TikTok content</li>
+                <li>All content belongs to original creators and Facebook</li>
+                <li>We do not host, store, or distribute any Facebook content</li>
                 <li>Users are responsible for respecting copyright and intellectual property</li>
                 <li>We are not liable for any copyright infringement by users</li>
               </ul>
@@ -85,7 +85,7 @@ export function DisclaimerPage({ onBack }: DisclaimerPageProps) {
               <p>Users must ensure compliance with:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>Local copyright and intellectual property laws</li>
-                <li>TikTok's Terms of Service and Community Guidelines</li>
+                <li>Facebook's Terms of Service and Community Standards</li>
                 <li>Fair use and educational use guidelines</li>
                 <li>Any applicable regional or international laws</li>
               </ul>
