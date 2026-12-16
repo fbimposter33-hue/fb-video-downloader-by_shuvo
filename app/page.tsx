@@ -221,7 +221,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div data-sa-reveal className="max-w-5xl mx-auto mt-16 rounded-[14px] border-2 border-[#F3E7D3] bg-white text-left">
+                <div data-sa-reveal className="max-w-5xl lg:max-w-6xl mx-auto mt-16 rounded-[14px] border-2 border-[#F3E7D3] bg-white text-left">
                   <div data-sa-stagger="cycle" className="grid grid-cols-1 md:grid-cols-3 md:divide-x-2 divide-y-2 md:divide-y-0 divide-[#F3E7D3]">
                     {[
                       {
@@ -254,18 +254,18 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <section data-sa-reveal className="mx-auto mt-20 max-w-5xl">
+              <section data-sa-reveal className="mx-auto mt-20 max-w-5xl lg:max-w-6xl">
                 <div className="space-y-3 text-center">
                   <span className="sa-badge-pop chip-sticker rotate-1 bg-[#FFB020] text-[#2E1B33]">How It Works</span>
                   <h2 className="sa-title font-display text-3xl font-extrabold text-foreground md:text-5xl">Download in <span className="text-gradient-pink">3 Easy Steps</span></h2>
                 </div>
-                <ol data-sa-stagger="left" className="mx-auto mt-10 max-w-2xl space-y-0 text-left">
+                <ol data-sa-stagger="left" className="mx-auto mt-10 max-w-2xl space-y-0 text-left lg:grid lg:max-w-none lg:grid-cols-3 lg:gap-6">
                   {[
                     { title: "Copy the link", desc: "Open Facebook, tap Share on any video or reel, then tap Copy link." },
                     { title: "Paste it above", desc: "Drop the link into the box at the top of this page and press the Download button." },
                     { title: "Pick your quality", desc: "Choose HD or SD. The MP4 file saves straight to your phone or computer." },
                   ].map((s, i) => (
-                    <li key={i} className="flex gap-5 border-b-2 border-[#F3E7D3] py-5 last:border-b-0">
+                    <li key={i} className="flex gap-5 border-b-2 border-[#F3E7D3] py-5 last:border-b-0 lg:flex-col lg:gap-3 lg:rounded-[14px] lg:border-2 lg:bg-white lg:p-6 lg:last:border-b-2">
                       <span className="sa-badge-pop font-display text-4xl font-extrabold leading-none text-[#FF2E7E]">{i + 1}</span>
                       <div>
                         <h3 className="font-display text-lg font-bold text-foreground">{s.title}</h3>
@@ -276,7 +276,7 @@ export default function HomePage() {
                 </ol>
               </section>
 
-              <section data-sa-reveal className="mx-auto mt-16 max-w-5xl">
+              <section data-sa-reveal className="mx-auto mt-16 max-w-5xl lg:max-w-6xl">
                 <div data-sa-stagger="pop" className="grid grid-cols-2 gap-4 rounded-[14px] border-2 border-[#2E1B33] bg-[#2E1B33] px-6 py-8 md:grid-cols-4">
                   {[
                     { value: "HD", label: "Max Quality" },
