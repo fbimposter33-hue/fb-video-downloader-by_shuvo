@@ -8,7 +8,6 @@ import { ProfileModal } from "@/components/profile-modal"
 import { LoadingBar } from "@/components/loading-bar"
 import { UrlInput } from "@/components/url-input"
 import { VideoPreview } from "@/components/video-preview"
-import { DownloadLoading } from "@/components/download-loading"
 import { Notification, type NotificationType } from "@/components/notification"
 import { HelpPage } from "@/components/pages/help-page"
 import { AboutPage } from "@/components/pages/about-page"
@@ -196,7 +195,7 @@ export default function HomePage() {
                       <Button
                         onClick={handleDownloadRequest}
                         disabled={!url.trim() || !isValidFacebookUrl(url) || isDownloading}
-                        className="sa-shine w-full h-14 md:h-16 rounded-xl border-2 border-[#2E1B33] bg-[#FF2E7E] text-base md:text-lg font-display font-extrabold text-white shadow-hard flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 hover:shadow-hard-lg disabled:opacity-60"
+                        className={`${isDownloading ? "sa-r4-busy " : ""}sa-shine w-full h-14 md:h-16 rounded-xl border-2 border-[#2E1B33] bg-[#FF2E7E] text-base md:text-lg font-display font-extrabold text-white shadow-hard flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 hover:shadow-hard-lg disabled:opacity-60`}
                         size="lg"
                       >
                         {isDownloading ? (
@@ -213,10 +212,17 @@ export default function HomePage() {
                       </Button>
                     </div>
 
-                    {isDownloading && (<div className="sa-rise"><DownloadLoading /></div>)}
+                    {isDownloading && (
+                      <div aria-hidden="true" className="space-y-3 text-left">
+                        <div className="sa-r4-skel h-44 w-full" />
+                        <div className="sa-r4-skel h-4 w-3/5" />
+                        <div className="sa-r4-skel h-12 w-full" />
+                        <div className="sa-r4-skel h-12 w-full" />
+                      </div>
+                    )}
 
                     {videoData && !isDownloading && (
-                      <div className="sa-pop"><VideoPreview videoData={videoData} onDownload={handleMediaDownload} isDownloading={false} /></div>
+                      <div className="sa-r4-handoff"><VideoPreview videoData={videoData} onDownload={handleMediaDownload} isDownloading={false} /></div>
                     )}
                   </div>
                 </div>
