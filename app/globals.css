@@ -199,87 +199,154 @@
   .animate-marquee { animation: none !important; }
 }
 
-/* sa-anim-2026: premium motion layer (library-free).
-   Scroll reveals are opt-in via [data-sa-reveal] and only start hidden
-   once JS adds .sa-anim-on, so content is never hidden without JS.
-   Flat brand colours only; hover lift/shine on clickable elements only. */
+/* sa-anim-r2: bold motion-graphics layer (library-free).
+   Flat brand colours only: pink #FF2E7E, marigold #FFB020, ink #2E1B33.
+   Reveals only start hidden once JS adds .sa-anim-on (no-JS safe).
+   Hover/lift/shine on clickable elements only. */
+html, body { overflow-x: clip; }
+
+/* Intro: three flat colour stripes wipe off on first load */
+.sa-intro { position: fixed; inset: 0; z-index: 9999; pointer-events: none; animation: sa-intro-hide 0.1s linear 1.25s both; }
+.sa-intro i { display: block; height: 34vh; animation: sa-intro-wipe 0.75s cubic-bezier(0.76, 0, 0.24, 1) both; }
+.sa-intro i:nth-child(1) { background: #FF2E7E; animation-delay: 0.2s; }
+.sa-intro i:nth-child(2) { background: #FFB020; animation-delay: 0.3s; }
+.sa-intro i:nth-child(3) { background: #2E1B33; height: 32vh; animation-delay: 0.4s; }
+@keyframes sa-intro-wipe { from { transform: translateX(0); } to { transform: translateX(-101%); } }
+@keyframes sa-intro-hide { to { visibility: hidden; } }
+
+/* Scroll progress bar (injected by anim-reveal / animate.js) */
+.sa-progress { position: fixed; top: 0; left: 0; right: 0; height: 5px; z-index: 9998; background: #FF2E7E; border-bottom: 2px solid #2E1B33; transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+
+/* Scroll reveals: big travel + overshoot easing */
 html.sa-anim-on [data-sa-reveal] {
   opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.65s ease,
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(52px) scale(0.97);
+  transition: opacity 0.5s ease, transform 0.85s cubic-bezier(0.34, 1.45, 0.64, 1);
   transition-delay: var(--sa-delay, 0ms);
+  will-change: transform, opacity;
 }
-html.sa-anim-on [data-sa-reveal].sa-in {
-  opacity: 1;
-  transform: none;
+html.sa-anim-on [data-sa-reveal="left"] { transform: translateX(-64px) rotate(-1.6deg); }
+html.sa-anim-on [data-sa-reveal="right"] { transform: translateX(64px) rotate(1.6deg); }
+html.sa-anim-on [data-sa-reveal="pop"] { transform: translateY(34px) scale(0.78) rotate(2.5deg); }
+html.sa-anim-on [data-sa-reveal="wipe"] { transform: translateX(-40px); position: relative; }
+/* Colour-block wipe overlay (clip-path on the element itself would
+   stop IntersectionObserver from ever firing, so use a pseudo block) */
+html.sa-anim-on [data-sa-reveal="wipe"]::before {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: #FF2E7E; border-radius: inherit;
+  transform: scaleX(0); transform-origin: left center;
 }
-.sa-pop {
-  animation: sa-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+html.sa-anim-on [data-sa-reveal="wipe"].sa-in::before {
+  animation: sa-block-wipe 0.85s cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation-delay: var(--sa-delay, 0ms);
 }
-@keyframes sa-pop {
-  0% { opacity: 0; transform: translateY(16px) scale(0.98); }
-  60% { opacity: 1; transform: translateY(-2px) scale(1.005); }
+@keyframes sa-block-wipe {
+  0% { transform: scaleX(0); transform-origin: left center; }
+  45% { transform: scaleX(1); transform-origin: left center; }
+  55% { transform: scaleX(1); transform-origin: right center; }
+  100% { transform: scaleX(0); transform-origin: right center; }
+}
+html.sa-anim-on [data-sa-reveal].sa-in { opacity: 1; transform: none; }
+
+/* Section title marigold underline wipe */
+.sa-title { position: relative; padding-bottom: 0.24em; }
+.sa-title::after {
+  content: ""; position: absolute; left: 50%; bottom: 0;
+  width: min(190px, 55%); height: 9px; border-radius: 99px;
+  background: #FFB020; border: 2px solid #2E1B33; box-sizing: border-box;
+  transform: translateX(-50%) scaleX(0); transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+}
+.sa-title-left::after { left: 0; transform: scaleX(0); }
+[data-sa-reveal].sa-in .sa-title::after, .sa-title.sa-in::after { transform: translateX(-50%) scaleX(1); }
+[data-sa-reveal].sa-in .sa-title-left::after, .sa-title-left.sa-in::after { transform: scaleX(1); }
+
+/* Hero entrance (plays as intro stripes leave) */
+.sa-header-in { animation: sa-header-in 0.7s cubic-bezier(0.34, 1.3, 0.64, 1) 0.35s both; }
+@keyframes sa-header-in { from { transform: translateY(-110%); } to { transform: none; } }
+.sa-hero-badge { animation: sa-sticker 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both; }
+.sa-hero-title { position: relative; padding-bottom: 0.18em; animation: sa-hero-title 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) 0.6s both; }
+.sa-hero-title::after {
+  content: ""; position: absolute; left: 50%; bottom: 0;
+  width: min(230px, 60%); height: 10px; border-radius: 99px;
+  background: #FFB020; border: 2px solid #2E1B33; box-sizing: border-box;
+  transform-origin: left center; animation: sa-underline 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.15s both;
+}
+@keyframes sa-hero-title {
+  0% { opacity: 0; transform: translateY(56px) scale(0.94); }
+  60% { opacity: 1; transform: translateY(-7px) scale(1.012); }
   100% { opacity: 1; transform: none; }
 }
-.sa-rise {
-  animation: sa-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes sa-underline { from { transform: translateX(-50%) scaleX(0); } to { transform: translateX(-50%) scaleX(1); } }
+.sa-hero-sub { animation: sa-rise-big 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) 0.82s both; }
+.sa-hero-form { animation: sa-card-in 0.95s cubic-bezier(0.34, 1.35, 0.64, 1) 0.98s both; }
+@keyframes sa-rise-big { from { opacity: 0; transform: translateY(38px); } to { opacity: 1; transform: none; } }
+@keyframes sa-card-in {
+  0% { opacity: 0; transform: translateY(72px) scale(0.95) rotate(-1deg); }
+  60% { opacity: 1; transform: translateY(-8px) scale(1.008) rotate(0.4deg); }
+  100% { opacity: 1; transform: none; }
 }
-@keyframes sa-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+
+/* Sticker pills/badges pop in with overshoot, then gentle idle bob */
+.sa-sticker { animation: sa-sticker 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: var(--sa-delay, 0ms); }
+@keyframes sa-sticker {
+  0% { opacity: 0; transform: translateY(26px) scale(0.5) rotate(-7deg); }
+  60% { opacity: 1; transform: translateY(-5px) scale(1.14) rotate(3deg); }
+  100% { opacity: 1; transform: none; }
 }
-.sa-bob {
-  animation: sa-bob 1.8s ease-in-out infinite;
+.sa-chip-bob { animation: sa-sticker 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both, sa-bob-soft 3.2s ease-in-out infinite; animation-delay: var(--sa-delay, 0ms), calc(var(--sa-delay, 0ms) + 1.1s); }
+@keyframes sa-bob-soft { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-1.2deg); } }
+
+/* Marquee band wipes in, ticker runs faster */
+.sa-marquee-band { animation: sa-band-in 0.85s cubic-bezier(0.76, 0, 0.24, 1) 0.45s both; }
+@keyframes sa-band-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.sa-marquee-band .animate-marquee { animation-duration: 15s; }
+
+/* Result / panel entrances */
+.sa-pop { animation: sa-pop 0.7s cubic-bezier(0.34, 1.45, 0.64, 1) both; }
+@keyframes sa-pop {
+  0% { opacity: 0; transform: translateY(34px) scale(0.9) rotate(-1.2deg); }
+  60% { opacity: 1; transform: translateY(-5px) scale(1.015) rotate(0.4deg); }
+  100% { opacity: 1; transform: none; }
 }
-@keyframes sa-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
-}
-/* Shine sweep on primary (clickable) buttons only. */
-.sa-shine {
-  position: relative;
-  overflow: hidden;
-}
+.sa-rise { animation: sa-rise-big 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+.sa-bob { animation: sa-bob 1.6s ease-in-out infinite; }
+@keyframes sa-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.sa-count-pop { display: inline-block; animation: sa-count-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes sa-count-pop { 0% { transform: scale(1); } 45% { transform: scale(1.3) rotate(-2deg); } 100% { transform: scale(1); } }
+.sa-clicked { animation: sa-click 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes sa-click { 0% { transform: scale(1); } 40% { transform: scale(0.92); } 100% { transform: scale(1); } }
+
+/* Primary button: looping shine sweep (clickable only) */
+.sa-shine { position: relative; overflow: hidden; }
 .sa-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
-  transform: translateX(-120%);
-  transition: transform 0.6s ease;
-  pointer-events: none;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.45) 50%, transparent 62%);
+  transform: translateX(-130%); animation: sa-shine-loop 3.6s ease-in-out 1.6s infinite;
 }
+@keyframes sa-shine-loop { 0% { transform: translateX(-130%); } 32% { transform: translateX(130%); } 100% { transform: translateX(130%); } }
 @media (hover: hover) {
-  .sa-shine:hover::after {
-    transform: translateX(120%);
-  }
-  [data-sa-lift] {
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  [data-sa-lift]:hover {
-    transform: translateY(-3px);
-  }
+  [data-sa-lift] { transition: transform 0.3s cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 0.3s ease; }
+  [data-sa-lift]:hover { transform: translateY(-7px) rotate(-1.2deg); }
 }
-button:active {
-  transform: scale(0.98);
-}
+button:active { transform: scale(0.96); }
+
 @media (prefers-reduced-motion: reduce) {
-  html.sa-anim-on [data-sa-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .sa-pop,
-  .sa-rise,
-  .sa-bob {
-    animation: none;
-  }
-  .sa-shine::after {
-    display: none;
-  }
-  button:active {
-    transform: none;
-  }
+  .sa-intro, .sa-progress { display: none; }
+  html.sa-anim-on [data-sa-reveal] { opacity: 1; transform: none; transition: none; }
+  html.sa-anim-on [data-sa-reveal="wipe"]::before { display: none; }
+  .sa-header-in, .sa-hero-badge, .sa-hero-title, .sa-hero-sub, .sa-hero-form,
+  .sa-sticker, .sa-chip-bob, .sa-marquee-band, .sa-pop, .sa-rise, .sa-bob,
+  .sa-count-pop, .sa-clicked { animation: none; }
+  .sa-hero-title::after { animation: none; transform: translateX(-50%) scaleX(1); }
+  .sa-title::after { transition: none; transform: translateX(-50%) scaleX(1); }
+  .sa-title-left::after { transform: scaleX(1); }
+  .sa-shine::after { display: none; }
+  button:active { transform: none; }
+}
+/* Below-fold sticker badges pop when their section reveals */
+[data-sa-reveal].sa-in .sa-badge-pop { animation: sa-sticker 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s backwards; }
+@media (prefers-reduced-motion: reduce) { [data-sa-reveal].sa-in .sa-badge-pop { animation: none; } }
+@media (hover: hover) {
+  html.sa-anim-on [data-sa-reveal].sa-in[data-sa-lift]:hover { transform: translateY(-7px) rotate(-1.2deg); }
 }

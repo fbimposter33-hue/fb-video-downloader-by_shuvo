@@ -12,7 +12,7 @@ interface HeaderProps {
 export function Header({ onMenuClick, onProfileClick, onNavigate }: HeaderProps) {
   const navBtn = "font-body font-semibold text-muted-foreground hover:text-[#FF2E7E] transition-colors hover-lift hidden md:inline-flex"
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-[#E1DAD0] bg-[#FBF8F1]/85 shadow-[0_6px_24px_rgba(46,27,51,0.06)] backdrop-blur-[18px]">
+    <header className="sa-header-in sticky top-0 z-40 border-b-2 border-[#E1DAD0] bg-[#FBF8F1]/85 shadow-[0_6px_24px_rgba(46,27,51,0.06)] backdrop-blur-[18px]">
       <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-4">
         <button onClick={() => onNavigate?.("home")} className="flex min-w-0 flex-1 items-center gap-3 text-left">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#2E1B33] bg-[#FF2E7E] md:h-11 md:w-11">

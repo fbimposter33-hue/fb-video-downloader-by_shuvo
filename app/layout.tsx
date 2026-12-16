@@ -92,6 +92,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`font-sans ${baloo.variable} ${hind.variable} ${jetbrainsMono.variable} antialiased`}>
+        <div className="sa-intro" aria-hidden="true"><i /><i /><i /></div>
         <Suspense fallback={null}>{children}</Suspense>
         <AnimReveal />
         <Analytics />
