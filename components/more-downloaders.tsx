@@ -32,7 +32,7 @@ const downloaders = [
 
 export function MoreDownloaders() {
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 md:px-6 py-14">
+    <section data-sa-reveal className="mx-auto w-full max-w-5xl px-4 md:px-6 py-14">
       <div className="text-center space-y-3">
         <span className="chip-sticker -rotate-1 bg-[#FFB020] text-[#2E1B33]">More Downloaders</span>
         <h2 className="font-display font-extrabold text-3xl md:text-5xl text-foreground">Try My Other <span className="text-gradient-pink">Downloaders</span></h2>
@@ -66,7 +66,7 @@ export function MoreDownloaders() {
 
 export function DeveloperSection() {
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 md:px-6 pb-16">
+    <section data-sa-reveal className="mx-auto w-full max-w-5xl px-4 md:px-6 pb-16">
       <div className="rounded-[14px] border-2 border-[#F3E7D3] bg-white p-8 flex flex-col items-center gap-5 text-center md:flex-row md:text-left">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

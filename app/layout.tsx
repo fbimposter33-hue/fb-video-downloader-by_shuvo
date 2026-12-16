@@ -4,6 +4,7 @@ import { Baloo_Da_2, Hind_Siliguri, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
+import { AnimReveal } from "@/components/anim-reveal"
 
 const baloo = Baloo_Da_2({
   subsets: ["latin"],
@@ -92,6 +93,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`font-sans ${baloo.variable} ${hind.variable} ${jetbrainsMono.variable} antialiased`}>
         <Suspense fallback={null}>{children}</Suspense>
+        <AnimReveal />
         <Analytics />
       </body>
     </html>

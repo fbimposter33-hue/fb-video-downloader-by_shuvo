@@ -198,7 +198,7 @@ export default function HomePage() {
                       <Button
                         onClick={handleDownloadRequest}
                         disabled={!url.trim() || !isValidFacebookUrl(url) || isDownloading}
-                        className="w-full h-14 md:h-16 rounded-xl border-2 border-[#2E1B33] bg-[#FF2E7E] text-base md:text-lg font-display font-extrabold text-white shadow-hard flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 hover:shadow-hard-lg disabled:opacity-60"
+                        className="sa-shine w-full h-14 md:h-16 rounded-xl border-2 border-[#2E1B33] bg-[#FF2E7E] text-base md:text-lg font-display font-extrabold text-white shadow-hard flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 hover:shadow-hard-lg disabled:opacity-60"
                         size="lg"
                       >
                         {isDownloading ? (
@@ -215,15 +215,15 @@ export default function HomePage() {
                       </Button>
                     </div>
 
-                    {isDownloading && <DownloadLoading />}
+                    {isDownloading && (<div className="sa-rise"><DownloadLoading /></div>)}
 
                     {videoData && !isDownloading && (
-                      <VideoPreview videoData={videoData} onDownload={handleMediaDownload} isDownloading={false} />
+                      <div className="sa-pop"><VideoPreview videoData={videoData} onDownload={handleMediaDownload} isDownloading={false} /></div>
                     )}
                   </div>
                 </div>
 
-                <div className="max-w-5xl mx-auto mt-16 rounded-[14px] border-2 border-[#F3E7D3] bg-white text-left animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
+                <div data-sa-reveal className="max-w-5xl mx-auto mt-16 rounded-[14px] border-2 border-[#F3E7D3] bg-white text-left">
                   <div className="grid grid-cols-1 md:grid-cols-3 md:divide-x-2 divide-y-2 md:divide-y-0 divide-[#F3E7D3]">
                     {[
                       {
@@ -256,7 +256,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <section className="mx-auto mt-20 max-w-5xl">
+              <section data-sa-reveal className="mx-auto mt-20 max-w-5xl">
                 <div className="space-y-3 text-center">
                   <span className="chip-sticker rotate-1 bg-[#FFB020] text-[#2E1B33]">How It Works</span>
                   <h2 className="font-display text-3xl font-extrabold text-foreground md:text-5xl">Download in <span className="text-gradient-pink">3 Easy Steps</span></h2>
@@ -278,7 +278,7 @@ export default function HomePage() {
                 </ol>
               </section>
 
-              <section className="mx-auto mt-16 max-w-5xl">
+              <section data-sa-reveal className="mx-auto mt-16 max-w-5xl">
                 <div className="grid grid-cols-2 gap-4 rounded-[14px] border-2 border-[#2E1B33] bg-[#2E1B33] px-6 py-8 md:grid-cols-4">
                   {[
                     { value: "HD", label: "Max Quality" },
@@ -287,7 +287,7 @@ export default function HomePage() {
                     { value: "MP4", label: "Video Format" },
                   ].map((stat, i) => (
                     <div key={i} className="text-center">
-                      <div className="font-display text-3xl font-extrabold text-[#FFB020] md:text-4xl">{stat.value}</div>
+                      <div data-sa-count={stat.value === "100%" ? 100 : undefined} data-sa-suffix={stat.value === "100%" ? "%" : undefined} className="font-display text-3xl font-extrabold text-[#FFB020] md:text-4xl">{stat.value}</div>
                       <div className="mt-1 font-body text-xs font-bold tracking-[0.14em] text-white/70 uppercase">{stat.label}</div>
                     </div>
                   ))}
