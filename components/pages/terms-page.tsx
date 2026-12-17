@@ -120,7 +120,7 @@ export function TermsPage({ onBack }: TermsPageProps) {
 
           <div className="bg-primary/10 border border-primary/20 p-6 text-center">
             <h3 className="font-display font-bold text-xl text-primary mb-2">Questions About Terms?</h3>
-            <p className="text-muted-foreground mb-4">Contact us if you need clarification on any terms.</p>
+            <p className="text-muted-foreground mb-4">Contact us if you need clarification on any terms at <a href="mailto:support@satools.xyz" className="font-semibold text-primary hover:underline">support@satools.xyz</a>.</p>
             <Button onClick={onBack} className="hover-lift">
               Contact Us
             </Button>

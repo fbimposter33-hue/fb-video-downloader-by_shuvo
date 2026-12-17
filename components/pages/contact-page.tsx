@@ -27,8 +27,8 @@ export function ContactPage({ onBack }: ContactPageProps) {
       icon: Mail,
       title: "Email Support",
       description: "Get help via email",
-      value: "nazirahmeds9876@gmail.com",
-      action: "mailto:nazirahmeds9876@gmail.com",
+      value: "support@satools.xyz",
+      action: "mailto:support@satools.xyz",
     },
     {
       icon: MessageCircle,

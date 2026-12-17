@@ -122,13 +122,13 @@ export function DisclaimerPage({ onBack }: DisclaimerPageProps) {
           <div className="bg-blue-500/10 border border-blue-500/20 p-6">
             <h3 className="font-display font-bold text-xl text-blue-600 mb-2">Contact for Legal Issues</h3>
             <p className="text-muted-foreground mb-4">For legal concerns, copyright issues, or takedown requests:</p>
-            <p className="text-muted-foreground">Email: kinghasanbd1@gmail.com</p>
+            <p className="text-muted-foreground">Email: <a href="mailto:support@satools.xyz" className="font-semibold text-primary hover:underline">support@satools.xyz</a></p>
             <p className="text-muted-foreground">Phone: +8801744298642</p>
           </div>
 
           <div className="bg-primary/10 border border-primary/20 p-6 text-center">
             <h3 className="font-display font-bold text-xl text-primary mb-2">Questions About This Disclaimer?</h3>
-            <p className="text-muted-foreground mb-4">Contact us if you need clarification on any disclaimers.</p>
+            <p className="text-muted-foreground mb-4">Contact us if you need clarification on any disclaimers at <a href="mailto:support@satools.xyz" className="font-semibold text-primary hover:underline">support@satools.xyz</a>.</p>
             <Button onClick={onBack} className="hover-lift">
               Contact Us
             </Button>

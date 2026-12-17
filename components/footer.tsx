@@ -35,7 +35,7 @@ export function Footer({ onNavigate }: FooterProps) {
       href: "https://www.facebook.com/shuvo.ahmead.7543",
       label: "Facebook",
     },
-    { icon: Mail, href: "mailto:nazirahmeds9876@gmail.com", label: "Email" },
+    { icon: Mail, href: "mailto:support@satools.xyz", label: "Email" },
   ]
 
   return (
@@ -104,6 +104,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 ))}
               </div>
               <a href="https://t.me/shuvon1ss" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FFB020] hover:text-[#FF2E7E]">@shuvon1ss on Telegram</a>
+              <a href="mailto:support@satools.xyz" className="block text-sm font-bold text-[#FFB020] hover:text-[#FF2E7E]">support@satools.xyz</a>
             </div>
           </div>
         </div>
