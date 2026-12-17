@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Baloo_Da_2, Hind_Siliguri, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
@@ -26,6 +26,10 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 })
 
+export const viewport: Viewport = {
+  themeColor: "#FF2E7E",
+}
+
 export const metadata: Metadata = {
   title: "SHUVO Facebook Downloader - Download FB Videos in High Quality",
   description:
@@ -40,7 +44,7 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://fb-video-downloader-byshuvo.vercel.app"),
+  metadataBase: new URL("https://fb.satools.xyz"),
   alternates: {
     canonical: "/",
   },
@@ -48,16 +52,8 @@ export const metadata: Metadata = {
     title: "SHUVO Facebook Downloader - Download FB Videos in High Quality",
     description:
       "Download Facebook videos, reels, and posts in high quality for free. Fast, secure, and easy-to-use Facebook video downloader.",
-    url: "https://fb-video-downloader-byshuvo.vercel.app",
+    url: "https://fb.satools.xyz",
     siteName: "SHUVO Facebook Downloader",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "SHUVO Facebook Downloader - Download FB Videos",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
@@ -66,8 +62,6 @@ export const metadata: Metadata = {
     title: "SHUVO Facebook Downloader - Download FB Videos in High Quality",
     description:
       "Download Facebook videos, reels, and posts in high quality for free. Fast, secure, and easy-to-use Facebook video downloader.",
-    images: ["/og-image.png"],
-    creator: "@shuvon1ss",
   },
   robots: {
     index: true,
