@@ -85,6 +85,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Google tag (gtag.js) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-P9885KRDJN"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-P9885KRDJN');`,
+          }}
+        />
+      </head>
       <body className={`font-sans ${baloo.variable} ${hind.variable} ${jetbrainsMono.variable} antialiased`}>
         <div className="sa-intro" aria-hidden="true"><i /><i /><i /></div>
         <Suspense fallback={null}>{children}</Suspense>
