@@ -25,9 +25,10 @@ export function VideoPreview({ videoData, onDownload, isDownloading = false }: V
               src={videoData.thumbnail || "/placeholder.svg"}
               alt="Video thumbnail"
               className="w-full max-w-md h-64 object-cover bg-muted rounded-[14px] border-2 border-[#2E1B33]"
+              referrerPolicy="no-referrer"
               onError={(e) => {
                 const target = e.target as HTMLImageElement
-                target.src = "/video-thumbnail.png"
+                if (!target.src.endsWith("/placeholder.svg")) target.src = "/placeholder.svg"
               }}
             />
           </div>

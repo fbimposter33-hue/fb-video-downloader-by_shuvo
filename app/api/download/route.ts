@@ -69,7 +69,21 @@ async function fetchJson(url: string): Promise<any | null> {
   }
 }
 
-// Primary: BotzApi (host.optikl.ink) — returns { success, id, title, sd, hd }
+// BotzApi sends the thumbnail in `image` as a base64-encoded URL
+// (https://ssscdn.io/getmyfb/p/<base64 fbcdn jpg>), not a `thumbnail` field.
+function botzThumbnail(d: any): string {
+  const raw = typeof d?.image === "string" ? d.image.trim() : ""
+  if (!raw) return typeof d?.thumbnail === "string" ? d.thumbnail : ""
+  if (raw.startsWith("http")) return raw
+  try {
+    const decoded = Buffer.from(raw, "base64").toString("utf8").trim()
+    return decoded.startsWith("http") ? decoded : ""
+  } catch {
+    return ""
+  }
+}
+
+// Primary: BotzApi (host.optikl.ink) — returns { success, id, title, sd, hd, image }
 async function fromBotzApi(url: string): Promise<FacebookVideoData | null> {
   const d = await fetchJson(`${BOTZ_API}?url=${encodeURIComponent(url)}`)
   if (!d?.success || d.is_photo) return null
@@ -81,7 +95,7 @@ async function fromBotzApi(url: string): Promise<FacebookVideoData | null> {
   return {
     url,
     title: d.title || "Facebook Video",
-    thumbnail: d.thumbnail || "",
+    thumbnail: botzThumbnail(d),
     duration: "Unknown",
     source: "Facebook",
     medias,
@@ -125,6 +139,11 @@ export async function POST(request: NextRequest): Promise<NextResponse<ApiRespon
     }
 
     const data = (await fromBotzApi(url)) ?? (await fromShuvoApi(url))
+    // SHUVO API often returns thumbnail:null — borrow BotzApi's image then.
+    if (data && !data.thumbnail) {
+      const d = await fetchJson(`${BOTZ_API}?url=${encodeURIComponent(url)}`)
+      if (d) data.thumbnail = botzThumbnail(d)
+    }
     if (!data) {
       return NextResponse.json({ success: false, error: ERR_NOT_FOUND }, { status: 502 })
     }
