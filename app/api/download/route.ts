@@ -1,6 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { isValidFacebookUrl } from "@/lib/utils"
-import { getCurrentApiKey, recordSuccess, recordFailure, rotateApiKey } from "@/lib/api-keys"
+
+export const runtime = "nodejs"
+export const maxDuration = 60
 
 export interface FacebookMedia {
   url: string
@@ -31,175 +33,105 @@ interface ApiResponse {
   keyUsed?: string
 }
 
-interface RapidApiResponse {
-  status: string
-  message: string
-  data: {
-    video: {
-      id: string
-      title: string
-      description: string | null
-      type: string
-      duration_ms: number
-      thumbnail_url: string
-    }
-    download: {
-      sd: {
-        url: string
-        quality: string
-      }
-      hd: {
-        url: string
-        quality: string
-      }
-    }
+const TIMEOUT_MS = 25_000
+const BOTZ_API = "https://host.optikl.ink/download/facebook"
+const SHUVO_API = "https://shuvo-api-eaq5.onrender.com/api/facebook"
+
+const ERR_NOT_FOUND =
+  "ভিডিওটা পাওয়া যায়নি। লিংকটা ঠিক আছে কিনা আর ভিডিওটা পাবলিক কিনা দেখে আবার চেষ্টা করুন।"
+const ERR_INVALID = "সঠিক Facebook ভিডিওর লিংক দিন।"
+
+function media(url: string, quality: string): FacebookMedia {
+  return {
+    url,
+    quality,
+    extension: "mp4",
+    size: 0,
+    formattedSize: "Unknown",
+    videoAvailable: true,
+    audioAvailable: true,
+    chunked: false,
+    cached: false,
   }
-  metadata: {
-    process_time_ms: number
-    api_version: string
-    timestamp: string
+}
+
+async function fetchJson(url: string): Promise<any | null> {
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      cache: "no-store",
+    })
+    if (!res.ok) return null
+    return await res.json()
+  } catch {
+    return null
+  }
+}
+
+// Primary: BotzApi (host.optikl.ink) — returns { success, id, title, sd, hd }
+async function fromBotzApi(url: string): Promise<FacebookVideoData | null> {
+  const d = await fetchJson(`${BOTZ_API}?url=${encodeURIComponent(url)}`)
+  if (!d?.success || d.is_photo) return null
+  const medias: FacebookMedia[] = []
+  if (typeof d.hd === "string" && d.hd.startsWith("http")) medias.push(media(d.hd, "HD"))
+  if (typeof d.sd === "string" && d.sd.startsWith("http") && d.sd !== d.hd)
+    medias.push(media(d.sd, "SD"))
+  if (!medias.length) return null
+  return {
+    url,
+    title: d.title || "Facebook Video",
+    thumbnail: d.thumbnail || "",
+    duration: "Unknown",
+    source: "Facebook",
+    medias,
+    sid: d.id ? String(d.id) : null,
+  }
+}
+
+// Fallback: SHUVO API — returns { status, title, duration, thumbnail, formats[] }
+async function fromShuvoApi(url: string): Promise<FacebookVideoData | null> {
+  const d = await fetchJson(`${SHUVO_API}?url=${encodeURIComponent(url)}`)
+  if (!d?.status) return null
+  const seen = new Set<string>()
+  const medias: FacebookMedia[] = []
+  for (const f of Array.isArray(d.formats) ? d.formats : []) {
+    if (!f?.url || typeof f.url !== "string" || seen.has(f.url)) continue
+    if (f.type && f.type !== "video+audio") continue
+    seen.add(f.url)
+    medias.push(media(f.url, String(f.quality || "HD").toUpperCase()))
+  }
+  if (!medias.length && typeof d.download_url === "string")
+    medias.push(media(d.download_url, "HD"))
+  if (!medias.length) return null
+  return {
+    url,
+    title: d.title || "Facebook Video",
+    thumbnail: d.thumbnail || "",
+    duration: d.duration ? `${Math.round(d.duration)}s` : "Unknown",
+    source: "Facebook",
+    medias,
+    sid: d.id ? String(d.id) : null,
   }
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse<ApiResponse>> {
   try {
-    const body = await request.json()
-    const { url } = body
+    const body = await request.json().catch(() => null)
+    const url = typeof body?.url === "string" ? body.url.trim() : ""
 
-    // Validate input
-    if (!url || typeof url !== "string") {
-      return NextResponse.json({ success: false, error: "URL is required" }, { status: 400 })
+    if (!url || !isValidFacebookUrl(url)) {
+      return NextResponse.json({ success: false, error: ERR_INVALID }, { status: 400 })
     }
 
-    if (!isValidFacebookUrl(url)) {
-      return NextResponse.json({ success: false, error: "Invalid Facebook URL format" }, { status: 400 })
+    const data = (await fromBotzApi(url)) ?? (await fromShuvoApi(url))
+    if (!data) {
+      return NextResponse.json({ success: false, error: ERR_NOT_FOUND }, { status: 502 })
     }
 
-    const apiUrl = "https://fdown1.p.rapidapi.com/download"
-    let attempts = 0
-    const maxAttempts = 4
-
-    while (attempts < maxAttempts) {
-      try {
-        const apiKey = getCurrentApiKey()
-
-        console.log(`[API] Attempt ${attempts + 1} using new RapidAPI endpoint`)
-
-        const options = {
-          method: "POST",
-          headers: {
-            "x-rapidapi-key": apiKey,
-            "x-rapidapi-host": "fdown1.p.rapidapi.com",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ url }),
-        }
-
-        const response = await fetch(apiUrl, options)
-
-        if (response.ok) {
-          const result: RapidApiResponse = await response.json()
-
-          if (result.status !== "success" || !result.data?.video) {
-            throw new Error("Invalid response format from RapidAPI")
-          }
-
-          const transformedData: FacebookVideoData = {
-            url: url,
-            title: result.data.video.title || "Untitled",
-            thumbnail: result.data.video.thumbnail_url || "",
-            duration: result.data.video.duration_ms
-              ? `${Math.round(result.data.video.duration_ms / 1000)}s`
-              : "Unknown",
-            source: "Facebook",
-            medias: [
-              // HD quality option
-              {
-                url: result.data.download.hd.url,
-                quality: "HD",
-                extension: "mp4",
-                size: 0, // Size not provided by new API
-                formattedSize: "Unknown",
-                videoAvailable: true,
-                audioAvailable: true,
-                chunked: false,
-                cached: false,
-              },
-              // SD quality option
-              {
-                url: result.data.download.sd.url,
-                quality: "SD",
-                extension: "mp4",
-                size: 0,
-                formattedSize: "Unknown",
-                videoAvailable: true,
-                audioAvailable: true,
-                chunked: false,
-                cached: false,
-              },
-            ],
-            sid: result.data.video.id,
-          }
-
-          console.log(`[API] Success with new RapidAPI endpoint`)
-          recordSuccess()
-
-          return NextResponse.json({
-            success: true,
-            data: transformedData,
-            keyUsed: "RapidAPI fdown1",
-          })
-        } else if (response.status === 429) {
-          console.log(`[API] Rate limit hit, retrying...`)
-          recordFailure()
-          rotateApiKey()
-          attempts++
-          await new Promise((resolve) => setTimeout(resolve, 1000))
-          continue
-        } else if (response.status === 403) {
-          console.log(`[API] Forbidden, retrying...`)
-          recordFailure()
-          rotateApiKey()
-          attempts++
-          continue
-        } else {
-          const errorText = await response.text()
-          throw new Error(`API request failed with status: ${response.status} - ${errorText}`)
-        }
-      } catch (error) {
-        console.error(`[API] Error:`, error)
-        recordFailure()
-        attempts++
-
-        if (attempts >= maxAttempts) {
-          return NextResponse.json(
-            {
-              success: false,
-              error: "RapidAPI failed. Please try again later.",
-            },
-            { status: 503 },
-          )
-        }
-
-        await new Promise((resolve) => setTimeout(resolve, 1000))
-      }
-    }
-
-    return NextResponse.json(
-      {
-        success: false,
-        error: "Failed to download video after all attempts",
-      },
-      { status: 503 },
-    )
+    return NextResponse.json({ success: true, data })
   } catch (error) {
     console.error("[API] Unexpected error:", error)
-    return NextResponse.json(
-      {
-        success: false,
-        error: "Internal server error",
-      },
-      { status: 500 },
-    )
+    return NextResponse.json({ success: false, error: ERR_NOT_FOUND }, { status: 502 })
   }
 }

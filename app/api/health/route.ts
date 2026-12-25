@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server"
-import { API_KEYS } from "@/lib/api-keys"
+
+export const runtime = "nodejs"
+export const maxDuration = 30
 
 interface HealthCheck {
   key: string
@@ -8,95 +10,42 @@ interface HealthCheck {
   error?: string
 }
 
-interface HealthResponse {
-  overall: "healthy" | "degraded" | "unhealthy"
-  keys: HealthCheck[]
-  timestamp: string
+async function check(key: string, url: string): Promise<HealthCheck> {
+  const start = Date.now()
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0" },
+      signal: AbortSignal.timeout(10_000),
+      cache: "no-store",
+    })
+    return {
+      key,
+      status: res.ok ? "healthy" : "unhealthy",
+      responseTime: Date.now() - start,
+      ...(res.ok ? {} : { error: `HTTP ${res.status}` }),
+    }
+  } catch (error) {
+    return {
+      key,
+      status: "unhealthy",
+      responseTime: Date.now() - start,
+      error: error instanceof Error ? error.message : "Unknown error",
+    }
+  }
 }
 
-export async function GET(): Promise<NextResponse<HealthResponse>> {
-  const healthChecks: HealthCheck[] = []
-  const testUrl = "https://www.facebook.com/share/v/test123"
+export async function GET() {
+  const keys = await Promise.all([
+    check(
+      "BotzApi",
+      "https://host.optikl.ink/download/facebook?url=" +
+        encodeURIComponent("https://www.facebook.com/watch/?v=10153231379946729"),
+    ),
+    check("SHUVO API", "https://shuvo-api-eaq5.onrender.com/health"),
+  ])
 
-  for (const [keyName, apiKey] of Object.entries(API_KEYS)) {
-    if (!apiKey) {
-      healthChecks.push({
-        key: keyName,
-        status: "unknown",
-        error: "API key not configured",
-      })
-      continue
-    }
+  const healthy = keys.filter((k) => k.status === "healthy").length
+  const overall = healthy === keys.length ? "healthy" : healthy > 0 ? "degraded" : "unhealthy"
 
-    try {
-      const startTime = Date.now()
-
-      const response = await fetch("https://fdown1.p.rapidapi.com/download", {
-        method: "POST",
-        headers: {
-          "x-rapidapi-key": apiKey,
-          "x-rapidapi-host": "fdown1.p.rapidapi.com",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ url: testUrl }),
-      })
-
-      const responseTime = Date.now() - startTime
-
-      if (response.status === 200 || response.status === 400) {
-        // 400 is expected for invalid URL, but means API key works
-        healthChecks.push({
-          key: keyName,
-          status: "healthy",
-          responseTime,
-        })
-      } else if (response.status === 429) {
-        healthChecks.push({
-          key: keyName,
-          status: "degraded",
-          responseTime,
-          error: "Rate limited",
-        })
-      } else if (response.status === 403) {
-        healthChecks.push({
-          key: keyName,
-          status: "unhealthy",
-          responseTime,
-          error: "Forbidden - Invalid API key",
-        })
-      } else {
-        healthChecks.push({
-          key: keyName,
-          status: "unhealthy",
-          responseTime,
-          error: `HTTP ${response.status}`,
-        })
-      }
-    } catch (error) {
-      healthChecks.push({
-        key: keyName,
-        status: "unhealthy",
-        error: error instanceof Error ? error.message : "Unknown error",
-      })
-    }
-  }
-
-  // Determine overall health
-  const healthyCount = healthChecks.filter((check) => check.status === "healthy").length
-  const totalConfigured = healthChecks.filter((check) => check.status !== "unknown").length
-
-  let overall: "healthy" | "degraded" | "unhealthy"
-  if (healthyCount === 0) {
-    overall = "unhealthy"
-  } else if (healthyCount < totalConfigured) {
-    overall = "degraded"
-  } else {
-    overall = "healthy"
-  }
-
-  return NextResponse.json({
-    overall,
-    keys: healthChecks,
-    timestamp: new Date().toISOString(),
-  })
+  return NextResponse.json({ overall, keys, timestamp: new Date().toISOString() })
 }
