@@ -27,8 +27,8 @@ export interface FacebookVideoData {
   sid: string | null
 }
 
-const TIMEOUT_MS = 25_000
-const PROBE_TIMEOUT_MS = 12_000
+const TIMEOUT_MS = 15_000
+const PROBE_TIMEOUT_MS = 8_000
 const BOTZ_API = "https://host.optikl.ink/download/facebook"
 const SHUVO_API = "https://shuvo-api-eaq5.onrender.com/api/facebook"
 export const SHUVO_PROXY = "https://shuvo-api-eaq5.onrender.com/api/proxy"
@@ -204,43 +204,38 @@ async function fromShuvoApi(url: string): Promise<FacebookVideoData | null> {
   }
 }
 
-// Resolve a Facebook URL to validated medias only. Invalid/expired HD or SD
-// links are dropped and backfilled from the other source when possible.
+// Resolve a Facebook URL to validated medias only. Both sources are queried
+// in parallel (sequential fallback could exceed 60s when upstream is slow);
+// invalid/expired HD or SD links are dropped, backfilled from the other
+// source. BotzApi wins per quality when both validate.
 export async function resolveFacebookVideo(
   url: string,
 ): Promise<FacebookVideoData | null> {
-  const primary = await fromBotzApi(url)
-  let data = primary
-  let medias = primary?.medias ?? []
+  const [botz, shuvo] = await Promise.all([fromBotzApi(url), fromShuvoApi(url)])
+  const data = botz ?? shuvo
+  if (!data) return null
+  if (!data.thumbnail) data.thumbnail = shuvo?.thumbnail || botz?.thumbnail || ""
 
-  const validated = await Promise.all(
-    medias.map(async (m) => ((await isValidMedia(m.url)) ? m : null)),
-  )
-  medias = validated.filter((m): m is FacebookMedia => m !== null)
-
-  const haveHD = medias.some((m) => m.quality === "HD")
-  const haveSD = medias.some((m) => m.quality === "SD")
-  if (!medias.length || !haveHD || !haveSD) {
-    const fallback = await fromShuvoApi(url)
-    if (fallback) {
-      if (!data) data = fallback
-      if (!data.thumbnail && fallback.thumbnail) data.thumbnail = fallback.thumbnail
-      for (const m of fallback.medias) {
-        if (medias.some((x) => x.url === m.url)) continue
-        if (medias.some((x) => x.quality === m.quality)) continue
-        if (await isValidMedia(m.url)) medias.push(m)
-      }
-    }
+  const candidates: FacebookMedia[] = []
+  const seenUrl = new Set<string>()
+  for (const m of [...(botz?.medias ?? []), ...(shuvo?.medias ?? [])]) {
+    if (seenUrl.has(m.url)) continue
+    seenUrl.add(m.url)
+    candidates.push(m)
   }
+  const validated = await Promise.all(
+    candidates.map(async (m) => ((await isValidMedia(m.url)) ? m : null)),
+  )
+  const ok = validated.filter((m): m is FacebookMedia => m !== null)
 
-  if (!data || !medias.length) return null
+  const medias: FacebookMedia[] = []
+  for (const m of ok) {
+    if (!medias.some((x) => x.quality === m.quality)) medias.push(m)
+  }
+  if (!medias.length) return null
   // HD first, then SD, then anything else
   const rank = (q: string) => (q === "HD" ? 0 : q === "SD" ? 1 : 2)
   medias.sort((a, b) => rank(a.quality) - rank(b.quality))
   data.medias = medias
-  if (!data.thumbnail) {
-    const d = await fetchJson(`${BOTZ_API}?url=${encodeURIComponent(url)}`)
-    if (d) data.thumbnail = botzThumbnail(d)
-  }
   return data
 }
