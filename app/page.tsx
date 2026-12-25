@@ -113,8 +113,26 @@ export default function HomePage() {
       // Create filename with quality indicator
       const filename = `facebook-video-${media.quality.toLowerCase()}.${media.extension}`
 
-      // Use our proxy route to download the video
-      const proxyUrl = `/api/proxy-download?url=${encodeURIComponent(media.url)}&filename=${encodeURIComponent(filename)}`
+      // Proxy validates the media is a real MP4 (and re-resolves a fresh
+      // link if the token expired). src+quality let it fall back.
+      const proxyParams = new URLSearchParams({
+        url: media.url,
+        filename,
+        src: videoData?.url || url,
+        quality: media.quality,
+      })
+      const proxyUrl = `/api/proxy-download?${proxyParams.toString()}`
+
+      // Preflight: never let the browser save a JSON error as a file.
+      const check = await fetch(`${proxyUrl}&check=1`)
+      if (!check.ok) {
+        showNotification(
+          "error",
+          "ডাউনলোড হয়নি",
+          "ভিডিওটা এখন নামানো যাচ্ছে না। আবার চেষ্টা করুন, বা অন্য quality বেছে নিন।",
+        )
+        return
+      }
 
       // Create download link using our proxy
       const link = document.createElement("a")
@@ -127,7 +145,11 @@ export default function HomePage() {
       showNotification("success", "Download Started", `Your ${media.extension.toUpperCase()} file download has started`)
     } catch (error) {
       console.error("Download error:", error)
-      showNotification("error", "Download Failed", "Failed to start download. Please try again.")
+      showNotification(
+        "error",
+        "ডাউনলোড হয়নি",
+        "ভিডিওটা এখন নামানো যাচ্ছে না। আবার চেষ্টা করুন।",
+      )
     }
   }
 
