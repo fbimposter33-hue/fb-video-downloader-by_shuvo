@@ -2,6 +2,7 @@
 
 import { Heart, Download, Shield, Zap, Github, Mail, ExternalLink, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { VisitorCounter } from "@/components/visitor-counter"
 
 interface FooterProps {
   onNavigate?: (page: string) => void
@@ -113,6 +114,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <p className="text-center text-sm text-[#FBF8F1]/60 md:text-left">&copy; {currentYear} SHUVO Facebook Downloader. All rights reserved.</p>
+          <VisitorCounter />
           <div className="flex flex-wrap justify-center md:justify-end space-x-6 text-sm">
             <button onClick={() => onNavigate?.("privacy")} className="text-[#FBF8F1]/60 transition-colors hover:text-[#FFB020]">Privacy Policy</button>
             <button onClick={() => onNavigate?.("terms")} className="text-[#FBF8F1]/60 transition-colors hover:text-[#FFB020]">Terms of Service</button>
