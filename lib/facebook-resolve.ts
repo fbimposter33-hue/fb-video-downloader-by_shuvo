@@ -50,18 +50,30 @@ function media(url: string, quality: string): FacebookMedia {
   }
 }
 
+// Hard deadline: AbortSignal alone has let slow upstream bodies hang the
+// whole request, so race every upstream operation against a timer.
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T | null> {
+  return Promise.race([
+    p,
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), ms)),
+  ])
+}
+
 async function fetchJson(url: string): Promise<any | null> {
-  try {
-    const res = await fetch(url, {
-      headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      cache: "no-store",
-    })
-    if (!res.ok) return null
-    return await res.json()
-  } catch {
-    return null
-  }
+  const work = (async () => {
+    try {
+      const res = await fetch(url, {
+        headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+        cache: "no-store",
+      })
+      if (!res.ok) return null
+      return await res.json()
+    } catch {
+      return null
+    }
+  })()
+  return withTimeout(work, TIMEOUT_MS + 2_000)
 }
 
 // ssscdn.io is unreachable from some networks directly; SHUVO API's proxy
@@ -105,6 +117,20 @@ export interface OpenedMedia {
 // Fetch a media URL and verify the first bytes are really MP4.
 // Returns null on HTTP error, JSON/text error body, or timeout.
 export async function openMedia(
+  videoUrl: string,
+  range?: string | null,
+): Promise<OpenedMedia | null> {
+  const work = openMediaInner(videoUrl, range)
+  const opened = await withTimeout(work, PROBE_TIMEOUT_MS + 2_000)
+  if (!opened) {
+    // If the inner fetch eventually lands, don't leak its stream.
+    work.then((o) => o?.reader.cancel().catch(() => {})).catch(() => {})
+    return null
+  }
+  return opened
+}
+
+async function openMediaInner(
   videoUrl: string,
   range?: string | null,
 ): Promise<OpenedMedia | null> {
