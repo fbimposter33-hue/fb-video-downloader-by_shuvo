@@ -30,8 +30,8 @@ export interface FacebookVideoData {
 const TIMEOUT_MS = 15_000
 const PROBE_TIMEOUT_MS = 8_000
 const BOTZ_API = "https://host.optikl.ink/download/facebook"
-const SHUVO_API = "https://shuvo-api-eaq5.onrender.com/api/facebook"
-export const SHUVO_PROXY = "https://shuvo-api-eaq5.onrender.com/api/proxy"
+const SHUVO_API = "https://satools.wabsite.top/dl-api/api/facebook"
+export const SHUVO_PROXY = "https://satools.wabsite.top/dl-api/api/proxy"
 
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -93,7 +93,7 @@ export function isAllowedMediaHost(host: string): boolean {
     host === "ssscdn.io" ||
     host.endsWith(".ssscdn.io") ||
     host.endsWith(".fbcdn.net") ||
-    host === "shuvo-api-eaq5.onrender.com"
+    host === "satools.wabsite.top"
   )
 }
 

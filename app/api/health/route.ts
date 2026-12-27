@@ -41,7 +41,7 @@ export async function GET() {
       "https://host.optikl.ink/download/facebook?url=" +
         encodeURIComponent("https://www.facebook.com/watch/?v=10153231379946729"),
     ),
-    check("SHUVO API", "https://shuvo-api-eaq5.onrender.com/health"),
+    check("SHUVO API", "https://satools.wabsite.top/dl-api/health"),
   ])
 
   const healthy = keys.filter((k) => k.status === "healthy").length
